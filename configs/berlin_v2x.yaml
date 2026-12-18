@@ -1,0 +1,58 @@
+# Berlin V2X experiment configuration (v1 pipeline)
+# Column names checked against cellular_dataframe.parquet (2026-12-09).
+# Column descriptions: data/raw/berlin_v2x/metadata/cellular_info.csv
+
+data:
+  raw_path: data/raw/berlin_v2x/cellular_dataframe.parquet
+  processed_path: data/processed/berlin_v2x.parquet
+  resample: 1s            # QoS is measured every second
+  max_gap_fill: 3         # interpolate gaps of at most 3 steps; longer gaps split the segment
+  operator_filter: null   # null = all operators; set to 1 or 2 for transfer tests
+  columns:
+    time: timestamp
+    segment: [operator, device, measurement]   # one time series per combination
+    targets: [ping_ms, datarate]               # predicted QoS
+    covariates: [PCell_SNR_1, PCell_RSRP_max, PCell_RSRQ_max, PCell_RSSI_max, PCell_Downlink_Average_MCS, PCell_Downlink_Num_RBs, speed_kmh]
+    calendar: true          # add hour and day of week as features
+
+sla:
+  # "Point" violation: the value crosses the threshold.
+  # direction: above = violation if > threshold (delay); below = violation if < threshold (throughput)
+  rules:
+    ping_ms:  {direction: above, threshold: 100.0}
+    datarate: {direction: below, threshold: 5000000.0}   # 5 Mbit/s (datarate is in bit/s, see cellular_info.csv)
+  # "Window" violation: > frac of the samples within the window violate
+  window: {size: 10, frac: 0.3}
+  # Also report thresholds based on training-data percentiles as a sensitivity analysis
+  percentile_thresholds: [90, 95, 99]
+
+window:
+  lookback: 60
+  horizons: [1, 5, 10, 30, 60]
+
+split:
+  # chronological per segment: training / validation / conformal calibration / test
+  ratios: [0.7, 0.1, 0.1, 0.1]
+
+model:
+  backbone: lstm        # lstm | tcn | patchtst (see src/models/backbones.py)
+  d_model: 64
+  n_layers: 2
+  dropout: 0.1
+  quantiles: [0.05, 0.5, 0.95]
+
+loss:
+  lambda_cls: 1.0       # weight of the classification focal loss
+  mu_cons: 0.1          # weight of the consistency term
+  focal_gamma: 2.0
+  horizon_weights: null # null = equal weights
+
+train:
+  epochs: 30
+  batch_size: 256
+  lr: 0.001
+  patience: 5
+  seeds: [0, 1, 2, 3, 4]
+
+conformal:
+  alpha: 0.1            # target coverage 90%

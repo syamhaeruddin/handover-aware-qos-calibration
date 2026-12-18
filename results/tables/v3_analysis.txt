@@ -1,0 +1,345 @@
+                                             cov_raw_q  cov_per_h  cov_bonfe  cov_simul  w_per_h  w_bonfe  w_simul
+ds     task        sc              bb                                                                             
+berlin datarate_dl cross_operator  lstm          0.630      0.838      1.000      0.953    2.763      NaN    4.715
+                                   patchtst      0.529      0.853      1.000      0.952    3.038      NaN    5.290
+                                   tcn           0.503      0.757      1.000      0.937    2.486      NaN    4.145
+                   cross_trip      lstm          0.637      0.734      0.977      0.918    2.054    5.004    3.345
+                                   patchtst      0.580      0.741      0.981      0.924    2.207    5.459    3.634
+                                   tcn           0.537      0.691      0.974      0.914    1.850    3.850    2.955
+                   within_operator lstm          0.647      0.838      1.000      0.949    2.733      NaN    4.685
+                                   patchtst      0.582      0.859      1.000      0.953    3.040      NaN    5.292
+                                   tcn           0.549      0.799      1.000      0.945    2.468      NaN    4.126
+       datarate_ul cross_operator  lstm          0.548      0.702      1.000      0.897    2.005      NaN    3.756
+                                   patchtst      0.473      0.731      1.000      0.905    2.201      NaN    3.788
+                                   tcn           0.437      0.647      1.000      0.913    1.844      NaN    3.363
+                   cross_trip      lstm          0.640      0.720      0.963      0.918    1.386    4.537    2.474
+                                   patchtst      0.581      0.734      0.965      0.922    1.558    4.828    2.777
+                                   tcn           0.577      0.708      0.954      0.913    1.362    4.056    2.250
+                   within_operator lstm          0.596      0.737      1.000      0.922    2.087      NaN    3.838
+                                   patchtst      0.492      0.750      1.000      0.927    2.247      NaN    3.834
+                                   tcn           0.496      0.705      1.000      0.932    1.912      NaN    3.431
+       delay       cross_operator  lstm          0.546      0.589      1.000      0.815    0.966      NaN    1.588
+                                   patchtst      0.449      0.541      1.000      0.811    0.937      NaN    1.591
+                                   tcn           0.392      0.498      1.000      0.785    0.806      NaN    1.293
+                   cross_trip      lstm          0.631      0.716      0.971      0.915    0.797    3.813    1.173
+                                   patchtst      0.599      0.745      0.975      0.932    0.999    4.179    1.546
+                                   tcn           0.548      0.672      0.963      0.910    0.750    3.318    1.080
+                   within_operator lstm          0.639      0.703      1.000      0.918    0.952      NaN    1.574
+                                   patchtst      0.478      0.644      1.000      0.914    0.979      NaN    1.632
+                                   tcn           0.400      0.539      1.000      0.856    0.869      NaN    1.356
+irish_ datarate_dl cross_trip      lstm          0.614      0.748      1.000      0.926   10.599      NaN   17.071
+                                   patchtst      0.597      0.769      1.000      0.906   14.164      NaN   21.438
+                                   tcn           0.551      0.716      1.000      0.929    8.112      NaN   16.821
+inf widths                                     w_per_h  w_bonfe  w_simul
+ds     task        sc                                        
+berlin datarate_dl cross_operator      0.25      1.0     0.25
+                   cross_trip          0.00      0.4     0.00
+                   within_operator     0.25      1.0     0.25
+       datarate_ul cross_operator      0.00      1.0     0.00
+                   cross_trip          0.00      0.0     0.00
+                   within_operator     0.00      1.0     0.00
+       delay       cross_operator      0.00      1.0     0.00
+                   cross_trip          0.00      0.0     0.00
+                   within_operator     0.00      1.0     0.00
+irish_ datarate_dl cross_trip          0.00      1.0     0.00
+ds                               berlin                                                                                                                     irish_
+task                        datarate_dl                               datarate_ul                                     delay                            datarate_dl
+sc                       cross_operator cross_trip within_operator cross_operator cross_trip within_operator cross_operator cross_trip within_operator  cross_trip
+mc_static                         0.125      0.101           0.111          0.145      0.097           0.119          0.199      0.094           0.135       0.098
+dev_static                        0.042      0.016           0.028          0.065      0.016           0.030          0.169      0.015           0.052       0.019
+wid_static                        1.990      1.859           1.995          1.274      1.347           1.337          0.831      0.786           0.856       8.887
+regdev_static                     0.144      0.082           0.121          0.149      0.064           0.099          0.191      0.036           0.087       0.044
+mc_oracle                         0.100      0.100           0.100          0.100      0.100           0.100          0.100      0.100           0.100       0.098
+dev_oracle                        0.000      0.000           0.000          0.000      0.001           0.000          0.001      0.001           0.000       0.002
+wid_oracle                        1.998      1.791           1.942          1.331      1.275           1.350          0.910      0.760           0.884       9.104
+regdev_oracle                     0.059      0.049           0.060          0.048      0.038           0.055          0.028      0.021           0.028       0.027
+mc_delayed                        0.103      0.100           0.102          0.104      0.100           0.102          0.097      0.101           0.102       0.097
+dev_delayed                       0.007      0.003           0.006          0.007      0.005           0.004          0.015      0.004           0.004       0.007
+wid_delayed                       2.094      1.860           2.031          1.520      1.341           1.453          0.966      0.768           0.901       9.340
+regdev_delayed                    0.096      0.072           0.092          0.078      0.058           0.075          0.039      0.029           0.042       0.036
+mc_regime_delayed                 0.101      0.102           0.101          0.101      0.102           0.101          0.099      0.101           0.101       0.098
+dev_regime_delayed                0.002      0.003           0.001          0.002      0.003           0.002          0.004      0.002           0.001       0.002
+wid_regime_delayed                2.088      1.887           2.040          1.489      1.378           1.516          0.938      0.790           0.932       9.307
+regdev_regime_delayed             0.008      0.017           0.008          0.010      0.013           0.011          0.009      0.006           0.004       0.011
+mc_qt_delayed                     0.101      0.101           0.100          0.101      0.101           0.101          0.101      0.101           0.101       0.099
+dev_qt_delayed                    0.001      0.002           0.001          0.001      0.001           0.001          0.002      0.001           0.001       0.001
+wid_qt_delayed                    2.273      2.012           2.194          1.917      1.685           1.812          1.173      0.906           1.091       9.531
+regdev_qt_delayed                 0.075      0.057           0.073          0.063      0.043           0.062          0.034      0.024           0.035       0.032
+mc_qt_regime_delayed              0.103      0.104           0.102          0.104      0.105           0.102          0.103      0.103           0.102       0.100
+dev_qt_regime_delayed             0.003      0.005           0.003          0.004      0.005           0.003          0.005      0.003           0.002       0.002
+wid_qt_regime_delayed             2.178      1.925           2.120          1.764      1.544           1.672          1.035      0.817           0.995       9.230
+regdev_qt_regime_delayed          0.021      0.027           0.018          0.022      0.022           0.020          0.015      0.010           0.006       0.015
+ds      task         sc             
+berlin  datarate_dl  cross_operator     1.000000
+                     cross_trip         1.000000
+                     within_operator    1.000000
+        datarate_ul  cross_operator     1.000000
+                     cross_trip         0.946667
+                     within_operator    1.000000
+        delay        cross_operator     1.000000
+                     cross_trip         0.946667
+                     within_operator    1.000000
+irish_  datarate_dl  cross_trip         0.933333
+Name: win, dtype: float64
+                                             skill1  skill10  skill60
+ds     task        sc              bb                                
+berlin datarate_dl cross_operator  lstm      -0.011   -0.003   -0.001
+                                   patchtst  -0.192   -0.097   -0.070
+                                   tcn       -0.217   -0.143   -0.573
+                   cross_trip      lstm      -0.004    0.015    0.070
+                                   patchtst  -0.098   -0.020    0.022
+                                   tcn       -0.045    0.002    0.078
+                   within_operator lstm      -0.011    0.003    0.053
+                                   patchtst  -0.190   -0.109   -0.047
+                                   tcn       -0.145   -0.086   -0.051
+       datarate_ul cross_operator  lstm      -0.014   -0.006   -0.022
+                                   patchtst  -0.397   -0.115   -0.140
+                                   tcn       -0.275   -0.136   -0.108
+                   cross_trip      lstm      -0.008    0.002    0.026
+                                   patchtst  -0.105   -0.051   -0.020
+                                   tcn       -0.063   -0.002    0.031
+                   within_operator lstm      -0.012   -0.015   -0.006
+                                   patchtst  -0.350   -0.107   -0.060
+                                   tcn       -0.194   -0.119   -0.077
+       delay       cross_operator  lstm      -0.004   -0.020   -0.009
+                                   patchtst  -0.091   -0.095   -0.038
+                                   tcn       -0.173   -0.046   -0.036
+                   cross_trip      lstm      -0.017    0.120    0.138
+                                   patchtst  -0.036   -0.019    0.006
+                                   tcn       -0.269    0.185    0.220
+                   within_operator lstm      -0.002    0.005   -0.003
+                                   patchtst  -0.062   -0.021   -0.032
+                                   tcn       -0.202    0.035   -0.030
+irish_ datarate_dl cross_trip      lstm      -0.155    0.166    0.240
+                                   patchtst  -0.163   -0.048    0.026
+                                   tcn       -0.143    0.232    0.313
+                                                         cert    n  evblk    MR5   MR10   MR30    TIA
+ds     task        sc              pol                                                               
+berlin datarate_dl cross_operator  calm_style             0.0  120  12.00    NaN    NaN    NaN    NaN
+                                   heuristic_p05          NaN  120    NaN  0.201  0.225  0.304  0.483
+                                   joint_ltt              0.0  120  12.00    NaN    NaN    NaN    NaN
+                                   joint_ltt_trip_units   0.0  120   1.50    NaN    NaN    NaN    NaN
+                   cross_trip      calm_style             0.0   75  39.00    NaN    NaN    NaN    NaN
+                                   heuristic_p05          NaN   75    NaN  0.136  0.157  0.240  0.432
+                                   joint_ltt              0.0   75  39.00    NaN    NaN    NaN    NaN
+                                   joint_ltt_trip_units   0.0   75   4.40    NaN    NaN    NaN    NaN
+                   within_operator calm_style             0.0   60  12.00    NaN    NaN    NaN    NaN
+                                   heuristic_p05          NaN   60    NaN  0.186  0.205  0.288  0.444
+                                   joint_ltt              0.0   60  12.00    NaN    NaN    NaN    NaN
+                                   joint_ltt_trip_units   0.0   60   1.50    NaN    NaN    NaN    NaN
+       datarate_ul cross_operator  calm_style             0.0  120  10.75    NaN    NaN    NaN    NaN
+                                   heuristic_p05          NaN  120    NaN  0.419  0.450  0.538  0.227
+                                   joint_ltt              0.0  120  10.75    NaN    NaN    NaN    NaN
+                                   joint_ltt_trip_units   0.0  120   2.00    NaN    NaN    NaN    NaN
+                   cross_trip      calm_style             0.0   75  36.40    NaN    NaN    NaN    NaN
+                                   heuristic_p05          NaN   75    NaN  0.280  0.327  0.447  0.204
+                                   joint_ltt              0.0   75  36.40    NaN    NaN    NaN    NaN
+                                   joint_ltt_trip_units   0.0   75   6.00    NaN    NaN    NaN    NaN
+                   within_operator calm_style             0.0   60  10.75    NaN    NaN    NaN    NaN
+                                   heuristic_p05          NaN   60    NaN  0.449  0.493  0.600  0.171
+                                   joint_ltt              0.0   60  10.75    NaN    NaN    NaN    NaN
+                                   joint_ltt_trip_units   0.0   60   2.00    NaN    NaN    NaN    NaN
+       delay       cross_operator  calm_style             0.0  120  16.25    NaN    NaN    NaN    NaN
+                                   heuristic_p05          NaN  120    NaN  0.648  0.663  0.731  0.114
+                                   joint_ltt              0.0  120  16.25    NaN    NaN    NaN    NaN
+                                   joint_ltt_trip_units   0.0  120   2.00    NaN    NaN    NaN    NaN
+                   cross_trip      calm_style             0.0   75  33.20    NaN    NaN    NaN    NaN
+                                   heuristic_p05          NaN   75    NaN  0.359  0.374  0.454  0.175
+                                   joint_ltt              0.0   75  33.20    NaN    NaN    NaN    NaN
+                                   joint_ltt_trip_units   0.0   75   5.80    NaN    NaN    NaN    NaN
+                   within_operator calm_style             0.0   60  16.25    NaN    NaN    NaN    NaN
+                                   heuristic_p05          NaN   60    NaN  0.777  0.788  0.828  0.118
+                                   joint_ltt              0.0   60  16.25    NaN    NaN    NaN    NaN
+                                   joint_ltt_trip_units   0.0   60   2.00    NaN    NaN    NaN    NaN
+irish_ datarate_dl cross_trip      calm_style             0.0   75  28.40    NaN    NaN    NaN    NaN
+                                   heuristic_p05          NaN   75    NaN  0.174  0.183  0.233  0.615
+                                   joint_ltt              0.0   75  28.40    NaN    NaN    NaN    NaN
+                                   joint_ltt_trip_units   0.0   75   4.00    NaN    NaN    NaN    NaN
+alpha                            0.05  0.10  0.20  0.30  0.40  0.50  0.60
+ds     task        bound   beta                                          
+berlin datarate_dl betting 0.3    0.0   0.0   0.0   0.0  0.00  0.00  0.00
+                           0.5    0.0   0.0   0.0   0.0  0.01  0.13  0.37
+                   hb      0.3    0.0   0.0   0.0   0.0  0.00  0.00  0.00
+                           0.5    0.0   0.0   0.0   0.0  0.00  0.03  0.23
+       datarate_ul betting 0.3    0.0   0.0   0.0   0.0  0.00  0.00  0.00
+                           0.5    0.0   0.0   0.0   0.0  0.01  0.04  0.33
+                   hb      0.3    0.0   0.0   0.0   0.0  0.00  0.00  0.00
+                           0.5    0.0   0.0   0.0   0.0  0.01  0.01  0.21
+       delay       betting 0.3    0.0   0.0   0.0   0.0  0.00  0.00  0.05
+                           0.5    0.0   0.0   0.0   0.0  0.07  0.17  0.36
+                   hb      0.3    0.0   0.0   0.0   0.0  0.00  0.00  0.01
+                           0.5    0.0   0.0   0.0   0.0  0.01  0.08  0.23
+irish_ datarate_dl betting 0.3    0.0   0.0   0.0   0.0  0.00  0.00  0.01
+                           0.5    0.0   0.0   0.0   0.0  0.00  0.07  0.08
+                   hb      0.3    0.0   0.0   0.0   0.0  0.00  0.00  0.00
+                           0.5    0.0   0.0   0.0   0.0  0.00  0.04  0.03
+alpha         0.05  0.10  0.20  0.30  0.40  0.50  0.60
+bound   beta                                          
+betting 0.3    0.0   0.0   0.0   0.0   0.0   0.0  0.00
+        0.5    0.0   0.0   0.0   0.0   0.0   0.0  0.01
+hb      0.3    0.0   0.0   0.0   0.0   0.0   0.0  0.00
+        0.5    0.0   0.0   0.0   0.0   0.0   0.0  0.00
+ACI per horizon (wmed None = infinite median)
+                                               mis    reg    wmed    inf
+ds     sc              h  var                                           
+berlin cross_operator  1  delayed            0.100  0.066   0.672  0.006
+                          oracle             0.100  0.066   0.672  0.006
+                          qt_delayed         0.101  0.076   0.702  0.000
+                          qt_regime_delayed  0.102  0.022   0.685  0.000
+                          regime_delayed     0.100  0.009   0.671  0.006
+                          static             0.150  0.170   0.651  0.000
+                       5  delayed            0.100  0.077   1.140  0.006
+                          oracle             0.100  0.050   1.076  0.008
+                          qt_delayed         0.101  0.067   1.168  0.000
+                          qt_regime_delayed  0.103  0.020   1.140  0.000
+                          regime_delayed     0.100  0.009   1.117  0.035
+                          static             0.160  0.176   1.055  0.000
+                       10 delayed            0.100  0.075   1.429  0.006
+                          oracle             0.100  0.042   1.322  0.010
+                          qt_delayed         0.101  0.061   1.499  0.000
+                          qt_regime_delayed  0.103  0.019   1.461  0.000
+                          regime_delayed     0.100  0.009   1.423  0.068
+                          static             0.159  0.168   1.274  0.000
+                       30 delayed            0.102  0.068   1.911  0.006
+                          oracle             0.100  0.035   1.680  0.012
+                          qt_delayed         0.101  0.047   2.199  0.000
+                          qt_regime_delayed  0.104  0.017   2.081  0.000
+                          regime_delayed     0.100  0.008   1.995  0.155
+                          static             0.154  0.151   1.741  0.000
+                       60 delayed            0.105  0.068   2.168  0.007
+                          oracle             0.100  0.032   1.864  0.015
+                          qt_delayed         0.102  0.036   3.037  0.000
+                          qt_regime_delayed  0.104  0.018   2.581  0.000
+                          regime_delayed     0.101  0.010   2.450  0.233
+                          static             0.158  0.143   1.992  0.000
+       cross_trip      1  delayed            0.100  0.056   0.595  0.001
+                          oracle             0.100  0.056   0.595  0.001
+                          qt_delayed         0.100  0.058   0.607  0.000
+                          qt_regime_delayed  0.102  0.021   0.596  0.000
+                          regime_delayed     0.100  0.011   0.593  0.001
+                          static             0.100  0.076   0.611  0.000
+                       5  delayed            0.101  0.062   1.007  0.000
+                          oracle             0.100  0.038   0.973  0.002
+                          qt_delayed         0.101  0.045   1.028  0.000
+                          qt_regime_delayed  0.103  0.020   1.004  0.000
+                          regime_delayed     0.101  0.011   0.992  0.006
+                          static             0.097  0.069   1.015  0.000
+                       10 delayed            0.101  0.056   1.246  0.000
+                          oracle             0.100  0.030   1.185  0.003
+                          qt_delayed         0.101  0.038   1.292  0.000
+                          qt_regime_delayed  0.103  0.019   1.263  0.000
+                          regime_delayed     0.101  0.010   1.243  0.016
+                          static             0.096  0.059   1.264  0.000
+                       30 delayed            0.101  0.047   1.656  0.000
+                          oracle             0.100  0.029   1.498  0.003
+                          qt_delayed         0.102  0.035   1.836  0.000
+                          qt_regime_delayed  0.105  0.019   1.771  0.000
+                          regime_delayed     0.102  0.013   1.697  0.080
+                          static             0.096  0.050   1.669  0.000
+                       60 delayed            0.100  0.043   1.881  0.000
+                          oracle             0.100  0.026   1.648  0.004
+                          qt_delayed         0.102  0.031   2.447  0.000
+                          qt_regime_delayed  0.107  0.020   2.128  0.000
+                          regime_delayed     0.103  0.013   1.968  0.140
+                          static             0.096  0.048   1.897  0.000
+       within_operator 1  delayed            0.100  0.074   0.673  0.001
+                          oracle             0.100  0.074   0.673  0.001
+                          qt_delayed         0.100  0.078   0.690  0.000
+                          qt_regime_delayed  0.101  0.017   0.678  0.000
+                          regime_delayed     0.100  0.007   0.670  0.001
+                          static             0.115  0.115   0.678  0.000
+                       5  delayed            0.101  0.084   1.124  0.000
+                          oracle             0.100  0.055   1.067  0.003
+                          qt_delayed         0.100  0.066   1.143  0.000
+                          qt_regime_delayed  0.102  0.015   1.123  0.000
+                          regime_delayed     0.101  0.008   1.097  0.012
+                          static             0.121  0.114   1.093  0.000
+                       10 delayed            0.101  0.074   1.400  0.000
+                          oracle             0.100  0.043   1.310  0.004
+                          qt_delayed         0.100  0.056   1.451  0.000
+                          qt_regime_delayed  0.102  0.015   1.427  0.000
+                          regime_delayed     0.101  0.008   1.391  0.033
+                          static             0.123  0.105   1.331  0.000
+                       30 delayed            0.103  0.061   1.831  0.000
+                          oracle             0.100  0.034   1.648  0.005
+                          qt_delayed         0.101  0.043   2.069  0.000
+                          qt_regime_delayed  0.102  0.012   1.998  0.000
+                          regime_delayed     0.101  0.007   1.902  0.115
+                          static             0.123  0.091   1.772  0.000
+                       60 delayed            0.105  0.055   2.084  0.000
+                          oracle             0.100  0.033   1.812  0.007
+                          qt_delayed         0.101  0.041   2.754  0.000
+                          qt_regime_delayed  0.103  0.014   2.427  0.000
+                          regime_delayed     0.101  0.008   2.271  0.196
+                          static             0.127  0.087   2.013  0.000
+irish_ cross_trip      1  delayed            0.099  0.029   5.810  0.000
+                          oracle             0.099  0.029   5.810  0.000
+                          qt_delayed         0.099  0.028   5.862  0.000
+                          qt_regime_delayed  0.100  0.012   5.680  0.000
+                          regime_delayed     0.098  0.009   5.680  0.000
+                          static             0.098  0.040   5.417  0.000
+                       5  delayed            0.097  0.035   9.054  0.000
+                          oracle             0.098  0.029   8.989  0.000
+                          qt_delayed         0.099  0.031   9.057  0.000
+                          qt_regime_delayed  0.100  0.015   8.945  0.000
+                          regime_delayed     0.098  0.011   9.045  0.001
+                          static             0.097  0.044   8.645  0.000
+                       10 delayed            0.097  0.039   9.535  0.000
+                          oracle             0.098  0.029   9.247  0.001
+                          qt_delayed         0.099  0.036   9.454  0.000
+                          qt_regime_delayed  0.100  0.015   9.350  0.000
+                          regime_delayed     0.098  0.011   9.420  0.005
+                          static             0.099  0.047   9.126  0.000
+                       30 delayed            0.095  0.035  10.065  0.000
+                          oracle             0.098  0.022   9.630  0.001
+                          qt_delayed         0.099  0.032  10.325  0.000
+                          qt_regime_delayed  0.100  0.015  10.107  0.000
+                          regime_delayed     0.099  0.012  10.105  0.032
+                          static             0.097  0.042   9.712  0.000
+                       60 delayed            0.097  0.041  10.592  0.000
+                          oracle             0.098  0.028  10.108  0.001
+                          qt_delayed         0.100  0.034  11.248  0.000
+                          qt_regime_delayed  0.100  0.017  10.795  0.000
+                          regime_delayed     0.098  0.014  10.778  0.068
+                          static             0.101  0.047  10.283  0.000
+<ArrowStringArray>
+['cross_operator', 'within_operator']
+Length: 2, dtype: str
+                                      cov_simul  mc_static  mc_delayed
+task        sc              fold                                      
+datarate_dl cross_operator  pc1->pc2      0.880      0.132       0.111
+                            pc1->pc3      0.909      0.117       0.103
+                            pc2->pc1      0.987      0.087       0.096
+                            pc2->pc4      0.982      0.096       0.095
+                            pc3->pc1      0.912      0.134       0.103
+                            pc3->pc4      0.908      0.127       0.104
+                            pc4->pc2      1.000      0.167       0.112
+                            pc4->pc3      1.000      0.137       0.104
+            within_operator pc1->pc4      0.911      0.115       0.104
+                            pc2->pc3      0.986      0.079       0.093
+                            pc3->pc2      0.899      0.118       0.109
+                            pc4->pc1      1.000      0.132       0.103
+datarate_ul cross_operator  pc1->pc2      0.804      0.164       0.108
+                            pc1->pc3      0.828      0.173       0.108
+                            pc2->pc1      0.932      0.124       0.099
+                            pc2->pc4      0.950      0.079       0.097
+                            pc3->pc1      0.984      0.102       0.100
+                            pc3->pc4      0.975      0.105       0.100
+                            pc4->pc2      0.866      0.228       0.110
+                            pc4->pc3      0.901      0.188       0.107
+            within_operator pc1->pc4      0.888      0.119       0.102
+                            pc2->pc3      0.902      0.150       0.103
+                            pc3->pc2      0.960      0.107       0.101
+                            pc4->pc1      0.958      0.102       0.102
+delay       cross_operator  pc1->pc2      0.640      0.410       0.115
+                            pc1->pc3      0.690      0.389       0.109
+                            pc2->pc1      0.964      0.033       0.077
+                            pc2->pc4      0.975      0.022       0.078
+                            pc3->pc1      0.961      0.047       0.087
+                            pc3->pc4      0.973      0.027       0.086
+                            pc4->pc2      0.567      0.360       0.113
+                            pc4->pc3      0.657      0.303       0.108
+            within_operator pc1->pc4      0.893      0.201       0.106
+                            pc2->pc3      0.924      0.088       0.100
+                            pc3->pc2      0.919      0.106       0.101
+                            pc4->pc1      0.849      0.145       0.100

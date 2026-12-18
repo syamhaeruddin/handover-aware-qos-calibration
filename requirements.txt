@@ -1,0 +1,15 @@
+numpy>=1.26
+pandas>=2.1
+pyarrow>=14
+pyyaml>=6
+scikit-learn>=1.4
+torch>=2.2
+matplotlib>=3.8
+optuna>=3.5
+lightgbm>=4.3
+statsmodels>=0.14
+# Long-term forecasting baselines (PatchTST, iTransformer, TFT, DLinear, Informer, ...):
+neuralforecast>=1.7
+# Foundation-model baseline (optional, installed in .venv_tsfm):
+# chronos-forecasting
+pytest

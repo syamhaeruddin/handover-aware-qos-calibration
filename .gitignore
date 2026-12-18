@@ -1,0 +1,21 @@
+# Raw and processed data are not committed (size, third-party licences); only source notes and checksums are.
+data/raw/**/*
+!data/raw/**/
+!data/raw/*/README.md
+!data/raw/*/SHA256SUMS
+data/interim/
+data/processed/
+results/runs/
+
+# Python environments and caches
+.venv/
+.venv_tsfm/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini

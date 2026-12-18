@@ -1,0 +1,84 @@
+# CoNEXT '26 trip4: CONFIRMATION data (see docs/confirmation_protocol_conext26.md). Exactly the same settings as trip2.
+
+data:
+  dataset: conext26_trip4
+  raw_path: data/interim/conext26/trip4
+  task: datarate_dl            # datarate_dl | datarate_ul
+  operator_filter: null
+  cell_col: cell_id
+  covariates: [lte_rsrp, lte_rsrq, lte_sinr, nr_rsrp, nr_rsrq, nr_sinr, speed, is_5g]
+  max_gap_s: 5                 # a gap > 5 s without measurements splits the trip
+  min_trip_s: 80              # segments of about 120 s
+  ffill_limit: 3               # fill missing covariates with past values, at most 3 s
+  ho_cap_s: 300
+  regime_edges: [0, 5, 15, 60, 100000]   # regimes by seconds since handover: 0-5, 5-15, 15-60, >60
+  y_transform: log             # the model predicts log(y); intervals and thresholds stay equivalent (monotone)
+  feature_clip: 5              # limit on normalised |feature|; prevents blow-ups on new vehicles/operators
+  y_floor: 1                   # floor before the log; see task_overrides for each task
+  y_clip: null                 # for delay use e.g. 30000 (ms) so that the 110 s outlier does not dominate
+
+events:
+  threshold: percentile        # percentile (main) | fixed
+  percentile: {below: 10, above: 95}   # datarate: P10 of the training data; delay: P95 (P90 is only 46 ms, events would be too frequent)
+  fixed: null                  # 3GPP/5GAA case study; give the value on the original scale when threshold=fixed
+  min_duration: 2
+  merge_gap: 3
+
+window:
+  lookback: 10
+  horizons: [1, 5, 10, 30, 60]
+
+split:
+  k_folds: 5
+  cal_frac: 0.33               # of the non-test trips
+  val_frac: 0.15               # of the training trips
+  block_s: 180                 # calibration unit = 3-minute block
+  block_gap_s: 60              # gap >= longest horizon
+
+model:
+  residual: true               # quantile = last observed value + learned difference
+  backbone: lstm               # lstm | tcn | patchtst | itransformer | dlinear | lightgbm | persistence
+  d_model: 64
+  n_layers: 2
+  dropout: 0.1
+  quantiles: [0.05, 0.5, 0.95]
+
+loss:
+  lambda_cls: 1.0
+  mu_cons: 0.1
+  focal_gamma: 2.0
+  horizon_weights: null
+
+train:
+  epochs: 30
+  batch_size: 256
+  lr: 0.001
+  patience: 5
+  seeds: [0, 1, 2, 3, 4]
+
+conformal:
+  alpha: 0.1                   # bands: 90% coverage
+
+ltt:
+  lead_targets: [5, 10, 30]
+  alpha_lead: {"5": 0.1, "10": 0.2, "30": 0.4}
+  beta_tia: 0.3                # budget for the time spent in alarm
+  delta: 0.1
+  pre_onset_window: 60         # V in Equation 2.10
+  bound: hb                    # hb | betting
+  fwer: fst_split              # fst_split | bonferroni
+  n_base: 40
+  slopes: [-0.3, -0.15, 0.0, 0.15, 0.3]
+  calm_main_horizon: 10        # CALM-5G-style reference: one main horizon
+
+aci:
+  gammas: [0.005, 0.01, 0.02]
+  variants: [static, oracle, delayed, regime_delayed]
+  gamma_primary: 0.01
+  qt_primary: 0.02
+  qt_etas: [0.01, 0.02, 0.05]   # quantile tracking (always finite intervals), relative to Q99-Q50 of the calibration scores
+
+# adjustments per task, applied on top of the sections above by scripts/run_v3.py
+task_overrides:
+  datarate_dl: {data: {y_floor: 1000}}     # bit/s
+  datarate_ul: {data: {y_floor: 1000}}
